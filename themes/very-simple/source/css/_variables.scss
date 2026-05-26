@@ -1,33 +1,71 @@
-// define variables
+// define variables — Ins风暖色调版本
 
-$font-mono: "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
-$font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$font-serif: Georgia, "Times New Roman", serif;
-$font-blog-title: "Comic Sans MS", cursive, LiSu, sans-serif;
-$font-post-title: "Titillium Web","Helvetica Neue",Helvetica, Arial,"Microsoft Yahei",sans-serif;
-$font-header: 'Helvetica Neue', "Microsoft Yahei","微软雅黑", "WenQuanYi Micro Hei", SimHei, Heiti, Impact, Charcoal, serif;
-$font-content: Helvetica, Tahoma, Arial, STXihei, "Microsoft YaHei", "WenQuanYi Micro Hei", SimSun, Heiti, ubuntu, sans-serif;
+// ===== Fonts =====
+// 在 base.pug 中通过 Google Fonts 引入：
+// Noto Sans SC (300,400,500,700) + LXGW WenKai (for serif/cursive)
+$font-mono: "JetBrains Mono", "Source Code Pro", Consolas, Monaco, Menlo, monospace;
+$font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-serif: "LXGW WenKai", "Noto Serif SC", Georgia, "Times New Roman", serif;
+$font-blog-title: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+$font-post-title: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+$font-header: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+$font-content: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 $font-size-main: 16px;
-$font-size-code: 16px;
-$line-height: 1.6em;
-$line-height-title: 1.1em;
+$font-size-code: 15px;
+$line-height: 1.8em;
+$line-height-title: 1.3em;
 
-// colors
-$color-background: white;
-$color-border: #CCC;
-$color-link: blue;
-$color-near-white: #FAFAFA;
-$color-underscore: #5DB1B4;
-$color-main-link: #368CCB;
-$color-main-link-hover: #2A64C8;
+// ===== Ins风暖色调色板 =====
+$color-bg: #FFFAF5;             // 米白暖底
+$color-text: #4A4A4A;           // 深灰正文
+$color-text-light: #8C8C8C;     // 浅灰副文本
+$color-text-muted: #B8A898;     // 柔和辅助色
 
+$color-card-bg: #FFFFFF;        // 卡片白底
+$color-card-shadow: rgba(180, 160, 140, 0.12); // 暖灰阴影
+$color-card-shadow-hover: rgba(180, 160, 140, 0.2);
 
-// width height
-$article-padding: 1em;
+$color-border: #EDE4D9;         // 暖灰边框
+$color-border-light: #F5EDE6;   // 极浅边框
+
+$color-accent: #D4A574;         // 暖杏色主色调
+$color-accent-light: #F5E6D3;   // 浅杏色背景
+$color-accent-dark: #C4956A;    // 深杏色 hover
+
+$color-link: #C4956A;           // 链接色
+$color-link-hover: #B5845A;     // 链接 hover
+
+$color-header-bg: #FFFFFF;      // 白色 header
+$color-nav-bg: #FFFFFF;         // 白色导航
+$color-footer-bg: #F8F4EF;     // 浅暖灰 footer
+$color-footer-text: #B8A898;
+
+$color-tag-bg: #F5EDE6;         // 标签背景
+$color-tag-text: #C4956A;       // 标签文字
+$color-tag-hover-bg: #D4A574;
+$color-tag-hover-text: #FFF;
+
+$color-blockquote-border: #D4A574;
+$color-blockquote-bg: #FFF8F2;
+
+$color-code-bg: #F5F0EB;
+$color-code-border: #EDE4D9;
+
+$color-table-header-bg: #F5EDE6;
+$color-table-header-text: #4A4A4A;
+$color-table-border: #EDE4D9;
+$color-table-stripe: #FFFAF5;
+
+$color-selection-bg: #F5E6D3;
+
+// ===== Width/Height =====
+$article-padding: 1.5em;
 $vertical-bar-width: 6px;
+$card-border-radius: 16px;
+$card-padding: 1.8em;
 
-
+// ===== Cleanfix mixin =====
 .clearfix {
     &::after {
         content: "";
