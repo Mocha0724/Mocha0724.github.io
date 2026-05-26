@@ -1,5 +1,4 @@
 extends base
-- var current_title = page.title || tag.name || category.name || site.title
 
 block title
   title= (config.title ? (config.subtitle ? config.title + " | " + config.subtitle : config.title) : "")
@@ -38,4 +37,4 @@ block main
                 .post-categories
                   != list_categories(post.categories, {show_count: false, class: 'post-category', style: 'none', separator: '>'})
 
-  include _partial/paginator.jade
+  include _partial/paginator
