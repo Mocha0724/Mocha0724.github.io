@@ -5,10 +5,18 @@ block title
 
 block main
 
+  -
+    // 用于分配 emoji 角标的数组
+    var emojis = ['📝', '📖', '🎨', '✨', '🎯', '🌿', '☕', '🌟', '💭', '🎵', '📷', '🌸'];
+    var featuredThreshold = 1; // 第一篇作为 featured
+
   article
     #index-main.container.entries
-      for post in page.posts.toArray()
-        .post-entry
+      each post, idx in page.posts.toArray()
+        - var emoji = emojis[idx % emojis.length];
+        - var isFeatured = idx < featuredThreshold;
+        .post-entry(class=isFeatured ? 'featured' : '')
+          .post-emoji= emoji
           .post-time= post.date.format(config.date_format)
           .post-desc
             .post-title

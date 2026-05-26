@@ -362,15 +362,25 @@ nav {
     margin: 24px 0 16px;
 }
 
-// ===== 卡片式文章列表 (首页) =====
+// ===== Bento Grid 首页 (双栏错落) =====
 #index-main.container {
     position: relative;
     box-sizing: border-box;
     padding-top: 0.5em;
 
-    // 移除原有的竖线
     &::before {
         content: none;
+    }
+
+    // Bento Grid 双栏布局
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2em;
+    align-items: start;
+
+    @media only screen and (max-width: $break-level-4) {
+        grid-template-columns: 1fr;
+        gap: 1em;
     }
 }
 
@@ -407,11 +417,10 @@ nav {
     }
 }
 
-// ===== 文章卡片 =====
+// ===== 文章卡片 (Bento Style) =====
 .post-entry {
     font-size: 16px;
     line-height: 1.6;
-    margin: 0 0 1.5em 0;
     padding: $card-padding;
     position: relative;
     display: flex;
@@ -420,26 +429,84 @@ nav {
     border-radius: $card-border-radius;
     box-shadow: 0 2px 12px $color-card-shadow;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
+    animation: cardFadeIn 0.6s ease both;
 
     &:hover {
         box-shadow: 0 4px 20px $color-card-shadow-hover;
-        transform: translateY(-2px);
+        transform: translateY(-3px);
+    }
+
+    // Featured 文章：全宽跨列，更大更突出
+    &.featured {
+        grid-column: 1 / -1;
+        padding: 2em 2.2em;
+        background: linear-gradient(135deg, $color-card-bg 0%, $color-accent-light 100%);
+        border: 1px solid $color-border-light;
+
+        .post-title {
+            font-size: 1.5em;
+        }
+
+        .post-emoji {
+            font-size: 2.2em;
+        }
+
+        @media only screen and (max-width: $break-level-4) {
+            padding: 1.6em;
+        }
+    }
+
+    // 非 featured 卡片：错落排列
+    &:not(.featured) {
+        // 第偶数个非 featured 卡片（在双栏中出现在右侧）上移一点造成错落感
+        $normal-index: 1;
+    }
+
+    // 非 featured 卡片的错落
+    @for $i from 1 through 20 {
+        &:not(.featured):nth-child(#{$i}) {
+            animation-delay: #{$i * 0.08}s;
+        }
     }
 
     @media only screen and (max-width: $break-level-4) {
         padding: 1.4em;
-        margin: 0 0 1.2em 0;
+    }
+
+    // ===== Emoji 角标 =====
+    .post-emoji {
+        position: absolute;
+        top: -0.6em;
+        left: -0.6em;
+        font-size: 1.6em;
+        line-height: 1;
+        width: 1.8em;
+        height: 1.8em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: $color-card-bg;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px $color-card-shadow;
+        z-index: 1;
+
+        @media only screen and (max-width: $break-level-4) {
+            top: -0.4em;
+            left: -0.4em;
+            font-size: 1.3em;
+            width: 1.6em;
+            height: 1.6em;
+        }
     }
 
     .post-time {
         font-family: $font-sans;
-        font-size: 0.85em;
+        font-size: 0.82em;
         color: $color-text-muted;
-        margin-bottom: 0.6em;
+        margin-bottom: 0.5em;
         display: block;
         letter-spacing: 0.3px;
 
-        // 移除原有的圆形装饰
         &::before, &::after {
             content: none;
         }
@@ -451,8 +518,8 @@ nav {
         .post-title {
             border-bottom: none;
             font-weight: 500;
-            font-size: 1.25em;
-            margin-bottom: 0.5em;
+            font-size: 1.15em;
+            margin-bottom: 0.4em;
             line-height: 1.4;
 
             a {
@@ -472,13 +539,13 @@ nav {
 
         .post-meta {
             text-align: right;
-            min-height: 1.8em;
+            min-height: 1.6em;
             display: flex;
             align-items: center;
             flex-direction: row-reverse;
             justify-content: flex-start;
-            margin-top: 0.8em;
-            padding-top: 0.6em;
+            margin-top: 0.6em;
+            padding-top: 0.5em;
             border-top: 1px solid $color-border-light;
         }
 
@@ -507,12 +574,24 @@ nav {
             padding-left: 0;
 
             p {
-                margin: 0.4em 0 0 0;
+                margin: 0.3em 0 0 0;
                 color: $color-text-light;
-                font-size: 0.92em;
-                line-height: 1.7;
+                font-size: 0.9em;
+                line-height: 1.65;
             }
         }
+    }
+}
+
+// ===== 卡片加载动画 =====
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -642,93 +721,93 @@ footer#footer {
 
 
 /**
- * 文章内容样式
+ * 文章页 Hero 标题区
  */
-.post-header h1 {
-    font-family: $font-post-title;
-    font-size: 2em;
+.post-hero {
+    position: relative;
+    padding: 3em 0 2em 0;
+    margin-bottom: 0;
+    background: linear-gradient(180deg, $color-accent-light 0%, $color-bg 100%);
+    text-align: center;
+
+    @media only screen and (max-width: $break-level-3) {
+        padding: 2em 0 1.5em 0;
+    }
+
+    @media only screen and (max-width: $break-level-2) {
+        padding: 1.5em 0 1.2em 0;
+    }
+}
+
+.post-hero-title {
+    font-family: $font-serif;
+    font-size: 2.4em;
     font-weight: 600;
     color: $color-text;
     line-height: 1.35;
-}
-
-/* post header meta data(time/tag) */
-.wrapper .meta {
-    text-align: right;
-    background: transparent;
-    color: $color-text-muted;
-    border-top: none;
-    border-bottom: 1px solid $color-border-light;
-    display: flex;
-    box-shadow: none;
-    transition: background-color 0.2s ease-in-out;
-    margin-bottom: 2em;
-    padding: 0.6em 0;
-
-    @media only screen and (max-width: $break-level-2) {
-        max-width: 100%;
-    }
-
-    &:hover {
-        background: transparent;
-    }
-
-    .post-time {
-        flex: 1;
-        text-align: left;
-        font-family: $font-sans;
-        font-size: 0.9em;
-        align-self: center;
-        color: $color-text-muted;
-    }
-
-    .post-tags, .post-categories {
-        display: inline-flex;
-        align-items: center;
-
-        &::before {
-            font-family: FontAwesome;
-            margin-right: 0.3em;
-            color: $color-text-muted;
-        }
-
-        a {
-            color: $color-tag-text;
-            background: $color-tag-bg;
-            padding: 0.15em 0.6em;
-            margin: 0 0.2em;
-            text-decoration: none;
-            border-radius: 20px;
-            font-size: 0.9em;
-            transition: all 0.2s ease;
-
-            &:hover {
-                background: $color-tag-hover-bg;
-                color: $color-tag-hover-text;
-            }
-        }
-    }
-
-    .post-tags {
-        margin-left: 1em;
-        &::before {
-            content: "\f02c";
-        }
-    }
-
-    .post-categories {
-        &::before {
-            content: "\f07b";
-        }
-    }
+    margin: 0 auto 0.5em;
+    max-width: 640px;
+    letter-spacing: 0.02em;
 
     @media only screen and (max-width: $break-level-3) {
-        flex-wrap: wrap;
+        font-size: 1.8em;
+    }
 
-        .post-tags, .post-categories {
-            margin-left: auto;
+    @media only screen and (max-width: $break-level-2) {
+        font-size: 1.5em;
+    }
+}
+
+.post-hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    color: $color-text-muted;
+    font-size: 0.9em;
+    font-family: $font-sans;
+}
+
+.post-hero-date {
+    color: $color-text-muted;
+}
+
+.post-hero-sep {
+    color: $color-border;
+    font-weight: 300;
+}
+
+.post-hero-categories,
+.post-hero-tags {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+
+    a {
+        color: $color-tag-text;
+        background: $color-tag-bg;
+        padding: 0.15em 0.6em;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9em;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: $color-tag-hover-bg;
+            color: $color-tag-hover-text;
         }
     }
+}
+
+// 手绘风分隔线
+.post-hero-divider {
+    text-align: center;
+    margin-top: 1.2em;
+    color: $color-text-muted;
+    font-size: 0.85em;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
 }
 
 
