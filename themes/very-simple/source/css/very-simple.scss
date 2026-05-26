@@ -3,6 +3,10 @@
 /**
  * reset global
  */
+::selection {
+    background: $color-selection-bg;
+}
+
 html, body {
     margin: 0;
     font-size: $font-size-main;
@@ -20,7 +24,7 @@ $break-level-1: 320px;
 $break-level-2: 414px;
 $break-level-3-1: 680px;
 $break-level-3: 768px;
-$break-level-4: 900px; // > 900px timeline will work.
+$break-level-4: 900px;
 $break-level-5: 980px;
 
 /* 980px work fine */
@@ -53,15 +57,18 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    color: #333;
+    color: $color-text;
     font-family: $font-content;
+    background: $color-bg;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 article {
     flex-grow: 1;
 }
 
-/* post page toc sidebar — 正文与全站 .container 同宽居中，目录在右侧栏 */
+/* post page toc sidebar */
 .post-layout {
     box-sizing: border-box;
     margin: 0 auto;
@@ -91,23 +98,25 @@ article {
     }
 }
 
+// ===== 侧边目录 =====
 .post-toc {
     width: 100%;
-    max-width: 260px;
+    max-width: 240px;
     box-sizing: border-box;
     position: sticky;
     top: 84px;
     max-height: calc(100vh - 100px);
     overflow-y: auto;
     overflow-x: hidden;
-    background: transparent;
-    border: 1px solid #e6e6e6;
-    border-radius: 8px;
-    padding: 0.75rem;
+    background: $color-card-bg;
+    border: 1px solid $color-border-light;
+    border-radius: 12px;
+    padding: 1rem 1rem 1rem 0.75rem;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    box-shadow: 0 2px 8px $color-card-shadow;
 
     &::-webkit-scrollbar {
         width: 0;
@@ -127,8 +136,13 @@ article {
 
 .post-toc-title {
     font-family: $font-header;
-    color: #666;
+    color: $color-text-light;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
     margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
 }
 
 .post-toc nav#post-toc-list {
@@ -146,46 +160,58 @@ article {
 }
 
 .post-toc #post-toc-list a {
-    color: #666;
+    color: $color-text-light;
     text-decoration: none;
     border-bottom: none;
+    transition: color 0.2s ease;
 }
 
 .post-toc #post-toc-list a:hover,
 .post-toc #post-toc-list .is-active-link {
-    color: #111;
+    color: $color-accent;
 }
 
-/**
- * header
- */
+// ===== Header =====
 header {
-    padding: 1em 0;
+    padding: 0;
+    background: $color-header-bg;
+    border-bottom: 1px solid $color-border-light;
 
-    background: #333;
-    color: #F1F1F1;
-
-    .container{
+    .container {
         font-family: $font-blog-title;
-        border-bottom: .3em solid #333;
+        border-bottom: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2em 0;
 
         .title-group {
             display: inline-block;
         }
 
         .title {
-            color: #EEE;
+            color: $color-text;
             text-decoration: none;
-            font-size: 2.4em;
+            font-size: 1.6em;
+            font-weight: 600;
+            letter-spacing: 1px;
             display: block;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: $color-accent;
+            }
         }
         .subtitle {
-            color: #aaa;
-            font-size: 1.4em;
+            color: $color-text-muted;
+            font-size: 0.9em;
+            font-weight: 300;
             margin-left: 0;
             display: block;
+            margin-top: 0.2em;
         }
     }
+
     @media only screen and (max-width: $break-level-2) {
         padding: 0;
 
@@ -195,6 +221,7 @@ header {
 
             .title {
                 flex: 1;
+                font-size: 1.4em;
             }
             .subtitle {
                 display: none;
@@ -203,14 +230,17 @@ header {
     }
 }
 
-/* navigation bar */
+// ===== 导航栏 =====
 nav {
     top: 0;
     position: sticky;
-    background: #333;
-    font-family: $font-mono;
-    font-size: 1em;
+    background: $color-nav-bg;
+    font-family: $font-sans;
+    font-size: 0.95em;
     z-index: 10;
+    border-bottom: 1px solid $color-border-light;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
     @media only screen and (max-width: $break-level-2) {
         position: static;
@@ -219,47 +249,58 @@ nav {
 
 #nav {
     text-align: right;
+    padding: 0.2em 0;
 
     a {
         &, &:visited {
             text-decoration: none;
-            color: #F1F1F1;
+            color: $color-text-light;
         }
 
-        padding: .625em 1.25em;
+        padding: 0.5em 1.2em;
         display: inline-block;
         position: relative;
+        font-size: 0.95em;
+        font-weight: 400;
+        transition: color 0.2s ease;
 
-        // decoration
+        // underline decoration
+        &::before {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 50%;
+            bottom: 2px;
+            height: 2px;
+            width: 0;
+            background: $color-accent;
+            transition: width 0.25s ease, left 0.25s ease;
+            border-radius: 2px;
+        }
+
+        &:hover, &.active {
+            color: $color-accent-dark;
+        }
+
+        &.active, &:hover {
+            &::before {
+                width: 60%;
+                left: 20%;
+            }
+        }
+
+        // separator dots between items
         &::after {
             content: '';
             display: block;
             position: absolute;
             right: -3px;
-            top: 19px;
-            height: 6px;
-            width: 6px;
-            background: white;
-            opacity: 0.5;
-        }
-
-        // for hover style
-        &::before {
-            content: '';
-            display: block;
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 3px;
-            width: 0;
-            background: $color-underscore;
-            transition: width .25s;
-        }
-
-        &.active, &:hover {
-            &::before {
-                width: 100%;
-            }
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            width: 4px;
+            background: $color-border;
+            border-radius: 50%;
         }
 
         &:last-child::after {
@@ -278,14 +319,14 @@ nav {
 #toggle-menu{
     cursor: pointer;
     user-select: none;
-    display: none; // large display, hide it
+    display: none;
+    color: $color-text;
 }
 
 @media only screen and (max-width: $break-level-2) {
     #toggle-menu {
         display: block;
-        color: #EEE;
-        font-size: 2.2em;
+        font-size: 1.6em;
     }
 
     #nav {
@@ -297,222 +338,221 @@ nav {
 
         a {
             display: block;
-
-            // style
-            color: #CCC;
-            border-bottom: 1px solid #CCC;
+            color: $color-text-light;
+            border-bottom: 1px solid $color-border-light;
+            padding: 0.8em 1.2em;
 
             &:last-child {
                 border-bottom: none;
             }
 
             &:hover {
-                background: #CCC;
-                color: #333;
+                background: $color-accent-light;
+                color: $color-accent-dark;
             }
 
-            // disable hover style
             &::before {
                 display: none;
-            }
-
-            // enable decoration
-            &:last-child::after {
-                display: block;
             }
         }
     }
 }
 
 #header-margin-bar {
-    margin: 20px 0;
+    margin: 24px 0 16px;
 }
 
-/* post entries, version 2*/
-
-// vertical bar
+// ===== Bento Grid 首页 (双栏错落) =====
 #index-main.container {
     position: relative;
     box-sizing: border-box;
+    padding-top: 0.5em;
 
     &::before {
-        content: '';
-        position: absolute;
-        height: 100%;
-        width: 6px;
-        background: #666; // #333 with opacity 0.75
+        content: none;
+    }
 
-        @media only screen and (max-width: $break-level-4) {
-            content: none;
-        }
+    // Bento Grid 双栏布局
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2em;
+    align-items: start;
+
+    @media only screen and (max-width: $break-level-4) {
+        grid-template-columns: 1fr;
+        gap: 1em;
     }
 }
 
-// template style for tags of post
+// tags/categories 共用样式
 .post-tags-template {
-    display: inline-block;
-    margin-left: .5rem;
-    text-align: right;
-    color: #666;
-    opacity: .6;
-    transition: opacity .3s ease-in-out;
-
-    &:hover {
-        opacity: 1;
-    }
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.5rem;
+    color: $color-tag-text;
+    font-size: 0.85em;
 
     &::before {
         content: "\f02c";
         font-family: FontAwesome;
+        margin-right: 0.3em;
+        font-size: 0.9em;
     }
 
-    a{
+    a {
         text-decoration: none;
         outline: none;
-        color: #666;
-        margin: 0 .3rem;
-        &:hover {
-            color: #333;
-            border-bottom: 2px solid #666;
-        }
+        color: $color-tag-text;
+        background: $color-tag-bg;
+        padding: 0.15em 0.6em;
+        margin: 0 0.2em;
+        border-radius: 20px;
+        font-size: 0.85em;
+        transition: all 0.2s ease;
 
-        transition: border .2s ease-in-out;
+        &:hover {
+            background: $color-tag-hover-bg;
+            color: $color-tag-hover-text;
+        }
     }
 }
 
-$outer-circle-radius: 10px;
-$inner-circle-radius: 8px;
-$post-time-space: 1em;
+// ===== 文章卡片 (Bento Style) =====
 .post-entry {
     font-size: 16px;
-    line-height: 1.5;
-    margin: 1.5em 0;
-    padding: 0 1.5em;
+    line-height: 1.6;
+    padding: $card-padding;
     position: relative;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    background: $color-card-bg;
+    border-radius: $card-border-radius;
+    box-shadow: 0 2px 12px $color-card-shadow;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    animation: cardFadeIn 0.6s ease both;
+
+    &:hover {
+        box-shadow: 0 4px 20px $color-card-shadow-hover;
+        transform: translateY(-3px);
+    }
+
+    // Featured 文章：全宽跨列，更大更突出
+    &.featured {
+        grid-column: 1 / -1;
+        padding: 2em 2.2em;
+        background: linear-gradient(135deg, $color-card-bg 0%, $color-accent-light 100%);
+        border: 1px solid $color-border-light;
+
+        .post-title {
+            font-size: 1.5em;
+        }
+
+        .post-emoji {
+            font-size: 2.2em;
+        }
+
+        @media only screen and (max-width: $break-level-4) {
+            padding: 1.6em;
+        }
+    }
+
+    // 非 featured 卡片：错落排列
+    &:not(.featured) {
+        // 第偶数个非 featured 卡片（在双栏中出现在右侧）上移一点造成错落感
+        $normal-index: 1;
+    }
+
+    // 非 featured 卡片的错落
+    @for $i from 1 through 20 {
+        &:not(.featured):nth-child(#{$i}) {
+            animation-delay: #{$i * 0.08}s;
+        }
+    }
 
     @media only screen and (max-width: $break-level-4) {
-        flex-direction: column;
-        padding: 0;
-        margin: 3.5em 0;
-        align-items: initial;
+        padding: 1.4em;
+    }
 
-        &:first-child {
-            margin-top: 0;
+    // ===== Emoji 角标 =====
+    .post-emoji {
+        position: absolute;
+        top: -0.6em;
+        left: -0.6em;
+        font-size: 1.6em;
+        line-height: 1;
+        width: 1.8em;
+        height: 1.8em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: $color-card-bg;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px $color-card-shadow;
+        z-index: 1;
+
+        @media only screen and (max-width: $break-level-4) {
+            top: -0.4em;
+            left: -0.4em;
+            font-size: 1.3em;
+            width: 1.6em;
+            height: 1.6em;
         }
     }
 
     .post-time {
-        flex: none;
-        font-family: $font-mono;
-        font-size: 0.875rem;
-        margin-right: 1rem;
-        position: absolute;
-        right: 100%;
-        color: #CCC;
-        transition: color .2s ease-in-out;
-        white-space: nowrap; // chrome needs this
-        top: 50%; // chrome will need this to center vertically
+        font-family: $font-sans;
+        font-size: 0.82em;
+        color: $color-text-muted;
+        margin-bottom: 0.5em;
+        display: block;
+        letter-spacing: 0.3px;
 
-        @media only screen and (max-width: $break-level-4) {
-            order: 1;
-            margin: auto;
-            bottom: .2ex;
-            left: 0;
-            right: auto;
-            color: #666;
-            opacity: .6;
-            top: auto;
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: #666; // #333 with opacity 0.75
-            border-radius: 100%;
-            left: calc(100% + 1rem + #{$vertical-bar-width}/2 - #{$outer-circle-radius});
-            top: calc(50% - #{$outer-circle-radius});
-
-            @media only screen and (max-width: $break-level-4) {
-                content: none;
-                left: calc(-#{$post-time-space} - #{$outer-circle-radius});
-            }
-
-        }
-
-        &::after {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            background: #FCF9E8;
-            border-radius: 100%;
-            transition: background-color .2s ease-in-out;
-            left: calc(100% + 1rem + #{$vertical-bar-width}/2 - #{$inner-circle-radius});
-            top: calc(50% - #{$inner-circle-radius});
-
-            @media only screen and (max-width: $break-level-4) {
-                content: none;
-                left: calc(-#{$post-time-space} - #{$inner-circle-radius});
-            }
-        }
-    }
-
-    &:hover {
-        .post-time{
-            //border-bottom: 2px solid $color-underscore;
-            color: #666;
-
-            &::after {
-                background: #A1EFE9;
-            }
+        &::before, &::after {
+            content: none;
         }
     }
 
     .post-desc {
         flex: 1;
-        //padding-left: calc(1rem + #{$vertical-bar-width});
 
-
-        // style for post-title
         .post-title {
-            border-bottom: 1px solid #EEE;
-            transition: border-color .2s ease;
-            font-weight: 600;
-            font-size: 1.2em;
-
-            &:hover {
-                border-bottom: 1px solid #666;
-            }
+            border-bottom: none;
+            font-weight: 500;
+            font-size: 1.15em;
+            margin-bottom: 0.4em;
+            line-height: 1.4;
 
             a {
-                color: #333;
+                color: $color-text;
                 text-decoration: none;
                 border: none;
                 display: block;
                 min-height: 1ex;
                 outline: none;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: $color-accent;
+                }
             }
         }
 
-        // style for post-meta
         .post-meta {
             text-align: right;
-            min-height: 2em;
+            min-height: 1.6em;
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             flex-direction: row-reverse;
             justify-content: flex-start;
+            margin-top: 0.6em;
+            padding-top: 0.5em;
+            border-top: 1px solid $color-border-light;
         }
 
         .post-tags {
             @extend .post-tags-template;
         }
 
-        // style for post-categories
         .post-categories {
             @extend .post-tags-template;
 
@@ -521,7 +561,6 @@ $post-time-space: 1em;
             }
         }
 
-        // hide tags when screen is too small
         @media only screen and (max-width: $break-level-2) {
             .post-tags {
                 display: none;
@@ -531,41 +570,51 @@ $post-time-space: 1em;
             }
         }
 
-        // style for post description
         .post-content {
-            padding-left: 2em;
-
-            @media only screen and (max-width: $break-level-4) {
-                padding-left: 0;
-            }
+            padding-left: 0;
 
             p {
-                margin: 0.6em 0 0 0;
+                margin: 0.3em 0 0 0;
+                color: $color-text-light;
+                font-size: 0.9em;
+                line-height: 1.65;
             }
         }
     }
 }
 
-/* paginator */
+// ===== 卡片加载动画 =====
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-// make it occupy all width
+/* ===== 分页器 ===== */
 .page-navigator-wrapper {
     @media only screen and (max-width: $break-level-3) {
         max-width: 100%;
     }
 }
+
 .page-navigator {
-    margin: 3.5ex 0;
+    margin: 3ex 0;
     overflow: hidden;
     text-align: center;
-    border-bottom: 2px solid #CCC;
-    color: #777;
-    @media only screen and (max-width: $break-level-3) {
-        border-top: 2px solid #CCC;
-    }
+    border: none;
+    color: $color-text-light;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4em;
 
     * {
-        padding: 1px 20px;
+        padding: 0.4em 0.9em;
     }
 
     .page-number {
@@ -573,219 +622,312 @@ $post-time-space: 1em;
     }
 
     .current {
-        color: #2F6EB6;
+        color: $color-card-bg;
+        background: $color-accent;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .space {
+        color: $color-text-muted;
     }
 
     .prev {
-        float: left;
+        float: none;
     }
 
     .next {
-        float: right;
+        float: none;
     }
 
-
     a {
-        color: inherit;
+        color: $color-text-light;
         text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+
         &:hover {
-            background: #BBB;
-            color: #2F6EB6;
+            background: $color-accent-light;
+            color: $color-accent-dark;
         }
     }
 }
 
 
-/**
- * footer
- */
-
+/* ===== Footer ===== */
 footer#footer {
-    text-align: right;
-    margin-top: 2em;
-    background: #333;
+    text-align: center;
+    margin-top: 3em;
+    background: $color-footer-bg;
+    border-top: 1px solid $color-border-light;
+    padding: 1.5em 0;
 
     &, & a, & a:visited {
-        color: #AAA;
+        color: $color-footer-text;
     }
 
     & a:hover {
-        color: #EEE;
+        color: $color-accent;
     }
 
     .bar {
         display: flex;
-        //flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
 
         .social {
             display: flex;
             align-items: center;
-            //justify-content: center;
-            a {
-                display: inline-block;
-                padding: 6px 12px;
-                margin: 0 2px;
-                font-size: 20px;
+            justify-content: center;
+            margin-bottom: 0.8em;
 
-                transition: all .2s ease-in-out;
+            a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                padding: 0;
+                margin: 0 4px;
+                font-size: 16px;
+                border-radius: 50%;
+                transition: all 0.2s ease;
+                color: $color-text-muted;
 
                 &:hover {
-                    background: #EEE;
-                    color: #333;
+                    background: $color-accent;
+                    color: #FFF;
                 }
             }
         }
 
         .footer {
             flex: 1;
-            padding: 1em 0;
+            font-size: 0.85em;
+            color: $color-text-muted;
+            line-height: 1.6;
         }
 
         @media only screen and (max-width: $break-level-3) {
-            flex-direction: column;
-            align-items: center;
-
             .social {
-                padding: .5em .2em;
+                padding: 0.5em 0.2em;
             }
-
             .footer {
-                padding: .5em .2em;
-                text-align: center
+                padding: 0.5em 0.2em;
             }
         }
     }
+}
+
+// ===== 回到顶部按钮 =====
+.back-to-top {
+    position: fixed;
+    bottom: 2em;
+    right: 2em;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $color-card-bg;
+    border: 1px solid $color-border-light;
+    box-shadow: 0 2px 8px $color-card-shadow;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: $color-text-muted;
+    font-size: 1.1em;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+
+    &:hover {
+        background: $color-accent;
+        color: #FFF;
+        border-color: $color-accent;
+        box-shadow: 0 4px 12px $color-card-shadow-hover;
+        transform: translateY(-2px);
+    }
+
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    @media only screen and (max-width: $break-level-2) {
+        bottom: 1.2em;
+        right: 1.2em;
+        width: 36px;
+        height: 36px;
+        font-size: 1em;
+    }
+}
+
+// ===== 文章签名区 =====
+.post-signature {
+    text-align: center;
+    margin: 3em 0 1em;
+    padding-top: 1.5em;
+}
+
+.post-signature-divider {
+    color: $color-text-muted;
+    font-size: 0.8em;
+    letter-spacing: 0.3em;
+    opacity: 0.5;
+    margin-bottom: 0.8em;
+}
+
+.post-signature-author {
+    font-family: $font-serif;
+    font-size: 1em;
+    color: $color-text-light;
+    letter-spacing: 0.05em;
 }
 
 
 /**
- * main content style
+ * 文章页 Hero 标题区
  */
-.post-header h1 {
-    font-family: $font-post-title;
-    font-size: 2em;
-}
-
-/* post header meta data(time/tag) */
-.wrapper .meta {
-    //display: flex;
-    //box-sizing: border-box;
-    //padding: 0 20px;
-    text-align: right;
-    background: #333;
-    color: #CCC;
-    border-top: 2px solid #555;
-    border-bottom: 2px solid #555;
-    display: flex;
-    box-shadow: 0 0 2px 1px rgba(200, 200, 200, 0.8);
-    transition: background-color .2s ease-in-out;
-    margin-bottom: 2em;
-
-    // show full width on small screen
-    @media only screen and (max-width: $break-level-2) {
-        max-width: 100%;
-    }
-
-    &:hover {
-        background: #222;
-    }
-
-    .post-time {
-        flex: 1;
-        text-align: left;
-        font-family: $font-mono;
-        font-size: 14px;
-        align-self: center;
-    }
-
-
-    .post-tags, .post-categories {
-        &::before {
-            font-family: FontAwesome;
-        }
-
-        a {
-            color: #CCC;
-            text-decoration: none;
-            margin: 0 .3rem;
-            transition: border-bottom .3s ease-in-out, color .2s ease-in-out;
-
-            &:hover {
-                color: $color-underscore;
-                border-bottom: 2px solid $color-underscore;
-            }
-        }
-    }
-
-    .post-tags {
-        margin-left: 1em;
-        &::before {
-            content: "\f02c";
-        }
-    }
-
-    .post-categories {
-        &::before {
-            content: "\f07b";
-            font-family: FontAwesome;
-        }
-    }
+.post-hero {
+    position: relative;
+    padding: 3em 0 2em 0;
+    margin-bottom: 0;
+    background: linear-gradient(180deg, $color-accent-light 0%, $color-bg 100%);
+    text-align: center;
 
     @media only screen and (max-width: $break-level-3) {
-        flex-wrap: wrap;
+        padding: 2em 0 1.5em 0;
+    }
 
-        .post-tags, .post-categories {
-            margin-left: auto;
+    @media only screen and (max-width: $break-level-2) {
+        padding: 1.5em 0 1.2em 0;
+    }
+}
+
+.post-hero-title {
+    font-family: $font-serif;
+    font-size: 2.4em;
+    font-weight: 600;
+    color: $color-text;
+    line-height: 1.35;
+    margin: 0 auto 0.5em;
+    max-width: 640px;
+    letter-spacing: 0.02em;
+
+    @media only screen and (max-width: $break-level-3) {
+        font-size: 1.8em;
+    }
+
+    @media only screen and (max-width: $break-level-2) {
+        font-size: 1.5em;
+    }
+}
+
+.post-hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    color: $color-text-muted;
+    font-size: 0.9em;
+    font-family: $font-sans;
+}
+
+.post-hero-date {
+    color: $color-text-muted;
+}
+
+.post-hero-sep {
+    color: $color-border;
+    font-weight: 300;
+}
+
+.post-hero-categories,
+.post-hero-tags {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+
+    a {
+        color: $color-tag-text;
+        background: $color-tag-bg;
+        padding: 0.15em 0.6em;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9em;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: $color-tag-hover-bg;
+            color: $color-tag-hover-text;
         }
     }
+}
+
+// 手绘风分隔线
+.post-hero-divider {
+    text-align: center;
+    margin-top: 1.2em;
+    color: $color-text-muted;
+    font-size: 0.85em;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
 }
 
 
 article {
     /* global */
     font-size: 18px;
-    line-height: 1.75;
+    line-height: 1.85;
 
     .entry {
         font-size: 16px;
     }
 
-
     /* headers */
     h1,h2,h3,h4,h5,h6 {
         font-family: $font-header;
         font-weight: 600;
+        color: $color-text;
     }
 
     h1 {
-        border-bottom: 2px solid #333;
-        padding: 3px 0;
+        border-bottom: 1px solid $color-border;
+        padding: 0.4em 0;
         font-size: 2em;
     }
 
     h2 {
-        border-bottom: 1px solid #CCC;
+        border-bottom: 1px solid $color-border-light;
+        padding-bottom: 0.3em;
+        margin-top: 1.8em;
+    }
+
+    h3 {
+        margin-top: 1.5em;
     }
 
     // rule
     hr {
-        border-top: 3px dashed #878787;
-        border-bottom: none;
+        border: none;
+        border-top: 2px dashed $color-border;
+        margin: 2em 0;
     }
 
     // link
     a {
-        color: $color-main-link;
+        color: $color-link;
         text-decoration: none;
-        opacity: 0.9;
+        opacity: 1;
+        transition: color 0.2s;
+        border-bottom: 1px solid transparent;
 
-        transition: border .2s;
-        transition: color .2s;
-        border-bottom: .08em solid lightgray;
         &:hover {
-            opacity: 1;
-            border-bottom: .08em solid $color-main-link-hover;
-            color: $color-main-link-hover;
+            border-bottom-color: $color-link-hover;
+            color: $color-link-hover;
         }
     }
 
@@ -796,11 +938,51 @@ article {
 
     // blockquote
     blockquote {
-        margin: 1em 0;
-        padding: 0 $article-padding;
-        border-left: 5px solid $color-underscore;
+        margin: 1.8em 0;
+        padding: 1.2em 1.5em 1.2em 2em;
+        border-left: none;
+        background: $color-blockquote-bg;
+        border-radius: 12px;
+        color: $color-text-light;
+        position: relative;
+        font-family: $font-serif;
+        font-size: 0.95em;
+        line-height: 1.8;
+        box-shadow: 0 1px 4px $color-card-shadow;
 
-        // block footer
+        // 左侧竖线装饰
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0.6em;
+            top: 1.2em;
+            bottom: 1.2em;
+            width: 3px;
+            background: linear-gradient(180deg, $color-blockquote-border 0%, transparent 100%);
+            border-radius: 2px;
+        }
+
+        // 顶部引号装饰
+        > p:first-child::before {
+            content: '❝';
+            display: inline;
+            font-size: 1.1em;
+            color: $color-blockquote-border;
+            margin-right: 0.2em;
+            font-family: $font-serif;
+            line-height: 1;
+        }
+
+        > p:last-child::after {
+            content: '❞';
+            display: inline;
+            font-size: 1.1em;
+            color: $color-blockquote-border;
+            margin-left: 0.15em;
+            font-family: $font-serif;
+            line-height: 1;
+        }
+
         footer {
             font-size: 85%;
             cite::before {
@@ -838,15 +1020,16 @@ article {
         margin: auto;
         max-width: 100%;
         border: none;
-        box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.4);
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(180, 160, 140, 0.15);
     }
 
     // image caption
     .img-caption {
         text-align: center;
-        font-size: 0.92em;
-        color: #666;
-        margin-top: 0.45em;
+        font-size: 0.9em;
+        color: $color-text-muted;
+        margin-top: 0.5em;
     }
 
     .video-container {
@@ -854,6 +1037,8 @@ article {
         padding-top: 56.9%; // 16:9
         height: 0;
         overflow: hidden;
+        border-radius: 12px;
+
         iframe, object, embed {
             position: absolute;
             top: 0;
@@ -864,7 +1049,7 @@ article {
         }
     }
 
-    // cancel dangling list for the first level
+    // list
     ol, ul {
         padding-left: 0;
         ol, ul {
@@ -872,7 +1057,6 @@ article {
         }
     }
 
-    // list
     li p {
         margin-top: 0;
         margin-bottom: 0;
@@ -880,9 +1064,20 @@ article {
 
     // inline code
     code {
-        border: 1px solid #BBB;
-        background: #EEE;
-        font-size: 14px;
+        border: 1px solid $color-code-border;
+        background: $color-code-bg;
+        font-size: 0.88em;
+        color: $color-text;
+        padding: 0.15em 0.4em;
+        border-radius: 6px;
+    }
+
+    // code block
+    pre,
+    .highlight {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px $color-card-shadow;
     }
 
     // table
@@ -891,20 +1086,24 @@ article {
         border-collapse: collapse;
         border-spacing: 0;
         vertical-align: middle;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 6px $color-card-shadow;
 
         th {
             text-align: left;
-            background: #333;
-            color: #EEE;
+            background: $color-table-header-bg;
+            color: $color-table-header-text;
+            font-weight: 500;
         }
 
         th, td {
-            padding: 5px 8px;
-            border: 1px solid #ddd;
+            padding: 0.6em 0.8em;
+            border: 1px solid $color-table-border;
         }
 
         tr:nth-child(2n) {
-            background-color: #f2f2f2;
+            background-color: $color-table-stripe;
         }
     }
 }
@@ -925,13 +1124,31 @@ article {
 
 // archive/category/tags page
 .post-archive {
-    // reset list indentation
     ol, ul {
         padding-left: 40px;
     }
 
-    li .date {
-        margin-right: 1em;
+    li {
+        margin: 0.6em 0;
+        line-height: 1.7;
+
+        .date {
+            margin-right: 1em;
+            color: $color-text-muted;
+            font-size: 0.9em;
+        }
+
+        a {
+            color: $color-text;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s ease;
+
+            &:hover {
+                color: $color-accent;
+                border-bottom-color: $color-accent;
+            }
+        }
     }
 
     @media only screen and (max-width: $break-level-3-1) {
@@ -958,6 +1175,7 @@ article {
         font-family: FontAwesome;
         float: left;
         margin-right: 1em;
+        color: $color-accent;
     }
 
     ul.tag-box {
@@ -968,24 +1186,30 @@ article {
             a {
                 display: inline;
                 text-decoration: none;
-                border: 1px dashed #CCC;
-                border-radius: 3px;
-                margin: .2em;
-                padding: .1em .3em;
+                border: none;
+                border-radius: 20px;
+                margin: 0.3em;
+                padding: 0.3em 0.8em;
                 outline: none;
-
-                transition: none;
+                background: $color-tag-bg;
+                color: $color-tag-text;
+                transition: all 0.2s ease;
 
                 span {
                     font-size: 0.8em;
-                    border-left: 1px solid #CCC;
-                    margin-left: .3em;
-                    padding: 0 .3em;
+                    border-left: 1px solid $color-border;
+                    margin-left: 0.4em;
+                    padding: 0 0.3em;
+                    color: $color-text-muted;
                 }
 
                 &:hover {
-                    background: #666;
-                    color: #EEE;
+                    background: $color-tag-hover-bg;
+                    color: $color-tag-hover-text;
+
+                    span {
+                        color: rgba(255,255,255,0.7);
+                    }
                 }
             }
         }
@@ -1001,7 +1225,7 @@ article {
 }
 
 /**
- * mobile typography tune (keep desktop unchanged)
+ * mobile typography tune
  */
 @media only screen and (max-width: $break-level-3) {
     article {
@@ -1039,7 +1263,7 @@ article {
 
     article blockquote {
         margin: 1.1em 0;
-        padding: 0 0.85em;
+        padding: 0.8em 1em;
     }
 
     article pre,
@@ -1062,7 +1286,7 @@ article {
 
 @media only screen and (max-width: $break-level-2) {
     #header-margin-bar {
-        margin: 12px 0;
+        margin: 16px 0 12px;
     }
 
     .container,
@@ -1071,7 +1295,8 @@ article {
     }
 
     .post-entry {
-        margin: 2.6em 0;
+        margin: 0 0 1em 0;
+        padding: 1.2em;
     }
 
     .post-entry .post-desc .post-content {
@@ -1080,6 +1305,6 @@ article {
 
     .wrapper .meta {
         margin-bottom: 1.2em;
-        padding: 0.35em 0.5em;
+        padding: 0.5em 0;
     }
 }

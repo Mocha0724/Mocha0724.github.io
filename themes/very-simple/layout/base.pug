@@ -31,6 +31,7 @@ html
     meta(content="telephone=no", name="format-detection")
     meta(name="description", content=config.description)
     block title
+    link(rel='stylesheet', type='text/css', href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=LXGW+WenKai&display=swap")
     link(rel='stylesheet', type='text/css', href=root + '/css/normalize.css')
     link(rel='stylesheet', type='text/css', href=root + '/css/highlight.css')
     link(rel='stylesheet', type='text/css', href=root + '/css/very-simple.css')
@@ -50,7 +51,7 @@ html
   body
 
     // include the sidebar
-    // include ./includes/sidebar.jade
+    // include ./includes/sidebar.pug
 
     // Blog title and subtitle
     header: .container.header
@@ -94,6 +95,8 @@ html
             a(target='_blank', href='https://github.com/lotabout/very-simple') very-simple
             |.
 
+    a.back-to-top(href="#", onclick="window.scrollTo({top:0,behavior:'smooth'});return false") #[i.fa.fa-chevron-up]
+
     if theme.fancybox
       link(rel='stylesheet', type='text/css', href="//cdn.bootcss.com/fancybox/2.1.5/jquery.fancybox.css")
       script(src="//cdn.bootcss.com/jquery/2.0.3/jquery.min.js")
@@ -133,12 +136,28 @@ html
             }
           });
         });
-        
-   if theme.google_analytics
+
+    // Back to top button visibility
     script.
-        (function(b,o,i,l,e,r){b.GoogleAnalyticsObject=l;b[l]||(b[l]=
-        function(){(b[l].q=b[l].q||[]).push(arguments)});b[l].l=+new Date;
-        e=o.createElement(i);r=o.getElementsByTagName(i)[0];
-        e.src='//www.google-analytics.com/analytics.js';
-        r.parentNode.insertBefore(e,r)}(window,document,'script','ga'));
-        ga('create','#{theme.google_analytics}');ga('send','pageview');
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.querySelector('.back-to-top');
+        if (!btn) return;
+        var toggle = function () {
+          if (window.scrollY > 300) {
+            btn.classList.add('visible');
+          } else {
+            btn.classList.remove('visible');
+          }
+        };
+        window.addEventListener('scroll', toggle, { passive: true });
+        toggle();
+      });
+        
+  if theme.google_analytics
+    script.
+      (function(b,o,i,l,e,r){b.GoogleAnalyticsObject=l;b[l]||(b[l]=
+      function(){(b[l].q=b[l].q||[]).push(arguments)});b[l].l=+new Date;
+      e=o.createElement(i);r=o.getElementsByTagName(i)[0];
+      e.src='//www.google-analytics.com/analytics.js';
+      r.parentNode.insertBefore(e,r)}(window,document,'script','ga'));
+      ga('create','#{theme.google_analytics}');ga('send','pageview');

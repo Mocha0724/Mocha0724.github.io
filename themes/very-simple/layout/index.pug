@@ -1,15 +1,21 @@
 extends base
-- var current_title = page.title || tag.name || category.name || site.title
 
 block title
   title= (config.title ? (config.subtitle ? config.title + " | " + config.subtitle : config.title) : "")
 
 block main
 
+  -
+    var featuredThreshold = 1; // 第一篇作为 featured
+
   article
     #index-main.container.entries
-      for post in page.posts.toArray()
-        .post-entry
+      each post, idx in page.posts.toArray()
+        - var isFeatured = idx < featuredThreshold;
+        - var icon = post.icon || ''; // 从 front-matter 读取 icon 字段
+        .post-entry(class=isFeatured ? 'featured' : '')
+          if icon
+            .post-emoji= icon
           .post-time= post.date.format(config.date_format)
           .post-desc
             .post-title
@@ -38,4 +44,4 @@ block main
                 .post-categories
                   != list_categories(post.categories, {show_count: false, class: 'post-category', style: 'none', separator: '>'})
 
-  include _partial/paginator.jade
+  include _partial/paginator

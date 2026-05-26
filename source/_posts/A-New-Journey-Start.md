@@ -1,6 +1,7 @@
 ---
 title: A New Journey Start
 date: 2026-04-10 13:51:38
+icon: 🌱
 tags: 随笔
 ---
 

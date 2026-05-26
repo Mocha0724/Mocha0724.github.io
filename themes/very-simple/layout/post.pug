@@ -1,0 +1,48 @@
+extends base
+
+block title
+  title= page.title + " | " + config.title
+
+block main
+
+  // gallery that comes before the header
+  if page.photos
+     if page.photos.length
+      .article-gallery
+        .article-gallery-photos.container
+          for photo in page.photos
+            a.article-gallery-img.fancybox(href=url_for(photo), rel="gallery_" + page._id)
+              img(src=url_for(photo), itemprop="image")
+
+  // === Hero 标题区 ===
+  .post-hero
+    .container
+      h1.post-hero-title= page.title
+      .post-hero-meta
+        span.post-hero-date= page.date.format(config.date_format)
+        if (page.categories && page.categories.length)
+          span.post-hero-sep ·
+          span.post-hero-categories
+            != list_categories(page.categories, {show_count: false, class: 'post-hero-category', style: 'none', separator: '>'})
+        if (page.tags && page.tags.length)
+          span.post-hero-sep ·
+          span.post-hero-tags
+            != list_tags(page.tags, {show_count: false, class: 'post-hero-tag', style:'none', separator:'/'})
+    .post-hero-divider
+      span —— ⋆⋅☆⋅⋆ ——
+
+  article
+    .post-layout
+      .post-main.post.container
+        != page.content
+        .post-signature
+          .post-signature-divider —— ⋆⋅☆⋅⋆ ——
+          .post-signature-author —— #{config.author}
+      aside.post-toc
+        .post-toc-title 目录
+        nav#post-toc-list
+
+    // comment system
+    .container
+      hr
+      include _partial/comments
