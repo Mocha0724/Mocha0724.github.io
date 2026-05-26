@@ -6,17 +6,16 @@ block title
 block main
 
   -
-    // 用于分配 emoji 角标的数组
-    var emojis = ['📝', '📖', '🎨', '✨', '🎯', '🌿', '☕', '🌟', '💭', '🎵', '📷', '🌸'];
     var featuredThreshold = 1; // 第一篇作为 featured
 
   article
     #index-main.container.entries
       each post, idx in page.posts.toArray()
-        - var emoji = emojis[idx % emojis.length];
         - var isFeatured = idx < featuredThreshold;
+        - var icon = post.icon || ''; // 从 front-matter 读取 icon 字段
         .post-entry(class=isFeatured ? 'featured' : '')
-          .post-emoji= emoji
+          if icon
+            .post-emoji= icon
           .post-time= post.date.format(config.date_format)
           .post-desc
             .post-title

@@ -1,6 +1,7 @@
 ---
 title: 【技术笔记】Apache Hudi + Sedona 地学数据湖部署
 date: 2026-03-01 15:52:35
+icon: 🗄️
 tags:
   - 技术笔记
   - Hudi

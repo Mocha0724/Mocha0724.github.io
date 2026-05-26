@@ -1,6 +1,7 @@
 ---
 title: 【基础算法】Dijkstra
 date: 2025-04-28 21:49:45
+icon: 🔍
 tags:
   - 算法笔记
   - 最短路径

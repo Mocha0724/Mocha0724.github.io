@@ -1,6 +1,7 @@
 ---
 title: 【技术笔记】CuPy 库使用笔记 - GPU 加速计算
 date: 2024-01-11 16:42:43
+icon: 🚀
 tags:
   - GPU
   - 技术笔记
