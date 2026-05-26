@@ -95,6 +95,8 @@ html
             a(target='_blank', href='https://github.com/lotabout/very-simple') very-simple
             |.
 
+    a.back-to-top(href="#", onclick="window.scrollTo({top:0,behavior:'smooth'});return false") #[i.fa.fa-chevron-up]
+
     if theme.fancybox
       link(rel='stylesheet', type='text/css', href="//cdn.bootcss.com/fancybox/2.1.5/jquery.fancybox.css")
       script(src="//cdn.bootcss.com/jquery/2.0.3/jquery.min.js")
@@ -134,6 +136,22 @@ html
             }
           });
         });
+
+    // Back to top button visibility
+    script.
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.querySelector('.back-to-top');
+        if (!btn) return;
+        var toggle = function () {
+          if (window.scrollY > 300) {
+            btn.classList.add('visible');
+          } else {
+            btn.classList.remove('visible');
+          }
+        };
+        window.addEventListener('scroll', toggle, { passive: true });
+        toggle();
+      });
         
   if theme.google_analytics
     script.

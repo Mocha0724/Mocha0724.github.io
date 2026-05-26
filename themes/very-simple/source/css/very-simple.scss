@@ -719,6 +719,73 @@ footer#footer {
     }
 }
 
+// ===== 回到顶部按钮 =====
+.back-to-top {
+    position: fixed;
+    bottom: 2em;
+    right: 2em;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $color-card-bg;
+    border: 1px solid $color-border-light;
+    box-shadow: 0 2px 8px $color-card-shadow;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: $color-text-muted;
+    font-size: 1.1em;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+
+    &:hover {
+        background: $color-accent;
+        color: #FFF;
+        border-color: $color-accent;
+        box-shadow: 0 4px 12px $color-card-shadow-hover;
+        transform: translateY(-2px);
+    }
+
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    @media only screen and (max-width: $break-level-2) {
+        bottom: 1.2em;
+        right: 1.2em;
+        width: 36px;
+        height: 36px;
+        font-size: 1em;
+    }
+}
+
+// ===== 文章签名区 =====
+.post-signature {
+    text-align: center;
+    margin: 3em 0 1em;
+    padding-top: 1.5em;
+}
+
+.post-signature-divider {
+    color: $color-text-muted;
+    font-size: 0.8em;
+    letter-spacing: 0.3em;
+    opacity: 0.5;
+    margin-bottom: 0.8em;
+}
+
+.post-signature-author {
+    font-family: $font-serif;
+    font-size: 1em;
+    color: $color-text-light;
+    letter-spacing: 0.05em;
+}
+
 
 /**
  * 文章页 Hero 标题区
@@ -871,12 +938,50 @@ article {
 
     // blockquote
     blockquote {
-        margin: 1.5em 0;
-        padding: 0.8em 1.2em;
-        border-left: 4px solid $color-blockquote-border;
+        margin: 1.8em 0;
+        padding: 1.2em 1.5em 1.2em 2em;
+        border-left: none;
         background: $color-blockquote-bg;
-        border-radius: 0 8px 8px 0;
+        border-radius: 12px;
         color: $color-text-light;
+        position: relative;
+        font-family: $font-serif;
+        font-size: 0.95em;
+        line-height: 1.8;
+        box-shadow: 0 1px 4px $color-card-shadow;
+
+        // 左侧竖线装饰
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0.6em;
+            top: 1.2em;
+            bottom: 1.2em;
+            width: 3px;
+            background: linear-gradient(180deg, $color-blockquote-border 0%, transparent 100%);
+            border-radius: 2px;
+        }
+
+        // 顶部引号装饰
+        > p:first-child::before {
+            content: '❝';
+            display: inline;
+            font-size: 1.1em;
+            color: $color-blockquote-border;
+            margin-right: 0.2em;
+            font-family: $font-serif;
+            line-height: 1;
+        }
+
+        > p:last-child::after {
+            content: '❞';
+            display: inline;
+            font-size: 1.1em;
+            color: $color-blockquote-border;
+            margin-left: 0.15em;
+            font-family: $font-serif;
+            line-height: 1;
+        }
 
         footer {
             font-size: 85%;
