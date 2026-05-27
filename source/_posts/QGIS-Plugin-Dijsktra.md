@@ -3,9 +3,10 @@ title: 【技术笔记】QGIS插件开发
 date: 2023-12-20 20:58:29
 icon: 🗺️
 tags:
-    - 技术笔记
-    - GIS
+  - 技术笔记
+  - GIS
 ---
+
 > 课程作业中QGIS插件开发的一些笔记
 
 ## 1. 开发与迭代
@@ -21,16 +22,16 @@ tags:
 一个典型 QGIS Python 插件，至少包含下面这些文件/概念：
 
 1. `metadata.txt`
-   - 包括插件信息：`name`、`version`、`qgisMinimumVersion`、`description`、`icon`、`category` 等。
-   - QGIS 和插件仓库用它来展示、校验兼容性与版本。
+  - 包括插件信息：`name`、`version`、`qgisMinimumVersion`、`description`、`icon`、`category` 等。
+  - QGIS 和插件仓库用它来展示、校验兼容性与版本。
 2. `__init__.py`
-   - 入口函数：`classFactory(iface)`。
-   - QGIS 会调用它来拿到你的“主类实例”（主类负责注册菜单、创建工具、处理 UI 事件）。
+  - 入口函数：`classFactory(iface)`。
+  - QGIS 会调用它来拿到你的“主类实例”（主类负责注册菜单、创建工具、处理 UI 事件）。
 3. 主类文件（例如 `main_plugin.py` / `my_plugin.py`，由你命名）
-   - 必须实现常见方法：
-     - `__init__(self, iface)`：保存 `iface`（`QgsInterface`），这是访问 QGIS UI/地图画布/消息栏的入口。
-     - `initGui(self)`：创建 `QAction`，注册到菜单/工具栏。
-     - `unload(self)`：卸载时移除 QAction（否则会重复注册）。
+  - 必须实现常见方法：
+    - `__init__(self, iface)`：保存 `iface`（`QgsInterface`），这是访问 QGIS UI/地图画布/消息栏的入口。
+    - `initGui(self)`：创建 `QAction`，注册到菜单/工具栏。
+    - `unload(self)`：卸载时移除 QAction（否则会重复注册）。
 
 ### 模板生成的主类核心结构
 
@@ -76,7 +77,7 @@ class MyPlugin:
 
 1. 用 Qt Designer 设计对话框/窗体，导出 `.ui`
 2. 在 Python 里加载 `.ui`：
-   - 常见做法是 `uic.loadUiType()` 动态加载并 `setupUi(self)`
+  - 常见做法是 `uic.loadUiType()` 动态加载并 `setupUi(self)`
 
 ```python
 import os
@@ -145,5 +146,3 @@ class MyDialog(QtWidgets.QDialog, FORM_CLASS):
 - 在 QAction 或插件引用里使用资源路径（例如 `:/plugins/your_plugin/icon.png`）
 
 通常不建议手动修改 `resources.py`（由资源编译工具自动生成）。
-
-
