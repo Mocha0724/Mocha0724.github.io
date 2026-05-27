@@ -7,6 +7,7 @@ tags:
   - 技术笔记
   - CuPy
 ---
+
 > CuPy 是一个基于 CUDA 的 NumPy 替代品，可以在 NVIDIA GPU 上执行高性能的数值计算。
 > 由于其语法与NumPy高度一致，因此可以很简单地将原本NumPy的代码替换为CuPy
 > 本文记录CuPy 的安装、配置和使用方法。
@@ -99,7 +100,6 @@ print("\n✓ CuPy 安装成功！")
 
 **核心思想就是把np.全部换成cp.基本就可以了**
 
-
 ### 多 GPU 使用
 
 ```python
@@ -156,3 +156,4 @@ for i in range(1000):
 - [CuPy GitHub 仓库](https://github.com/cupy/cupy)
 - [CUDA C++ 编程指南](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
 - [NVIDIA 开发者文档](https://developer.nvidia.com/cuda-toolkit)
+

@@ -8,20 +8,23 @@ tags:
   - Spark
   - Sedona
 ---
+
 > 本文详细记录基于 Apache Hudi 和 Sedona 的地学数据湖开发环境配置。
 > 针对课题组服务器的开发环境，涉及一些特殊问题。
 > 主要包括配置各种jar包、Pyspark作为开发语言可能遇到的一些麻烦。
 
 ## 环境信息
 
-| 组件     | 版本           |
-| -------- | -------------- |
-| Hadoop   | 3.3.6          |
-| Spark    | 3.4.3          |
-| Sedona   | 1.4.1          |
-| Hudi     | 1.0.0          |
-| Linux    | Ubuntu 18.04.6 |
-| 开发语言 | PySpark        |
+
+| 组件     | 版本             |
+| ------ | -------------- |
+| Hadoop | 3.3.6          |
+| Spark  | 3.4.3          |
+| Sedona | 1.4.1          |
+| Hudi   | 1.0.0          |
+| Linux  | Ubuntu 18.04.6 |
+| 开发语言   | PySpark        |
+
 
 ## 整体部署方案
 
@@ -462,3 +465,4 @@ spark集群运行的时候会有很多log，建议都采取下述方法打印到
 ```bash
 spark-submit ......  >> log_route/log_file_name.log 2>&1 
 ```
+

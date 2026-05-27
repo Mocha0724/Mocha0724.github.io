@@ -1,13 +1,14 @@
 ---
-title: 【技术笔记】Apache Spark 和 Apache Sedona 
+title: 【技术笔记】Apache Spark 和 Apache Sedona
 date: 2025-10-12 15:48:13
 icon: ⚡
-tags: 
+tags:
   - 技术笔记
   - Spark
   - Sedona
   - GIS
 ---
+
 本文记录如何快速配置 Apache Spark 和 Apache Sedona，包括环境配置和简单的示例
 
 ## 环境配置
@@ -551,9 +552,9 @@ status = spark.sparkContext.statusTracker()
 print(f"总 Executor 数: {status.getExecutorInfos()}")
 ```
 
-
 ## 相关资源
 
 - [Spark 官方文档](https://spark.apache.org/docs/latest/)
 - [Sedona 官方文档](https://sedona.apache.org/)
 - [PySpark API 参考](https://spark.apache.org/docs/latest/api/python/)
+
