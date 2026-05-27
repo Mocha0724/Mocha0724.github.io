@@ -1027,9 +1027,19 @@ article {
     // image caption
     .img-caption {
         text-align: center;
-        font-size: 0.9em;
+        font-size: 0.85em;
         color: $color-text-muted;
-        margin-top: 0.5em;
+        margin-top: 0.3em;
+        margin-bottom: 1.2em;
+        padding: 0.3em 1em 0.4em;
+        font-style: italic;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+        border-bottom: 1px solid $color-border-light;
+        line-height: 1.5;
+        max-width: 90%;
     }
 
     .video-container {
